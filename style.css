@@ -283,7 +283,15 @@ button {
     gap: 15px;
 }
 
-.priority-wrapper {
+.form-options {
+    display: flex;
+    align-items: end;
+    gap: 15px;
+    flex: 1;
+}
+
+.priority-wrapper,
+.due-date-wrapper {
     display: flex;
     flex-direction: column;
     gap: 7px;
@@ -292,13 +300,15 @@ button {
 }
 
 .priority-wrapper label,
+.due-date-wrapper label,
 .edit-priority-label {
     font-size: 12px;
     font-weight: 600;
     color: var(--muted);
 }
 
-.priority-select {
+.priority-select,
+.due-date-input {
     width: 100%;
     padding: 11px 13px;
     border: 1px solid var(--border);
@@ -308,10 +318,14 @@ button {
     font-family: inherit;
     font-size: 13px;
     outline: none;
+}
+
+.priority-select {
     cursor: pointer;
 }
 
-.priority-select:focus {
+.priority-select:focus,
+.due-date-input:focus {
     border-color: var(--primary);
 }
 
@@ -324,6 +338,7 @@ button {
     font-weight: 600;
     font-size: 13px;
     transition: 0.3s;
+    white-space: nowrap;
 }
 
 .add-btn:hover {
@@ -477,6 +492,14 @@ button {
 .priority-low {
     background: #dcfce7;
     color: #15803d;
+}
+
+.task-due-date {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    color: var(--primary);
+    font-weight: 500;
 }
 
 .task-card.completed h3 {
@@ -679,8 +702,16 @@ button {
         align-items: stretch;
     }
 
-    .priority-wrapper {
+    .form-options {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .priority-wrapper,
+    .due-date-wrapper {
         max-width: 100%;
+        width: 100%;
     }
 
     .add-btn {

@@ -9,6 +9,8 @@ const taskInput = document.getElementById("taskInput");
 
 const priorityInput = document.getElementById("priorityInput");
 
+const dueDateInput = document.getElementById("dueDateInput");
+
 const characterCount = document.getElementById("characterCount");
 
 const taskList = document.getElementById("taskList");
@@ -40,6 +42,8 @@ const editForm = document.getElementById("editForm");
 const editInput = document.getElementById("editInput");
 
 const editPriorityInput = document.getElementById("editPriorityInput");
+
+const editDueDateInput = document.getElementById("editDueDateInput");
 
 const cancelEdit = document.getElementById("cancelEdit");
 
@@ -102,7 +106,11 @@ try {
 
                 priority: ["High", "Medium", "Low"].includes(task.priority)
                     ? task.priority
-                    : "Medium"
+                    : "Medium",
+
+                dueDate: typeof task.dueDate === "string"
+                    ? task.dueDate
+                    : ""
 
             }));
 
@@ -167,7 +175,9 @@ taskForm.addEventListener("submit", function(event) {
 
         date: new Date().toLocaleDateString(),
 
-        priority: priorityInput.value
+        priority: priorityInput.value,
+
+        dueDate: dueDateInput.value
 
     };
 
@@ -178,6 +188,8 @@ taskForm.addEventListener("submit", function(event) {
     taskInput.value = "";
 
     priorityInput.value = "Medium";
+
+    dueDateInput.value = "";
 
     characterCount.textContent = "0 / 500";
 
@@ -269,6 +281,8 @@ function displayTasks() {
         taskDate.textContent = "Created: " + task.date;
 
 
+        // Priority label
+
         const taskPriority = document.createElement("span");
 
         const priority = task.priority || "Medium";
@@ -284,6 +298,23 @@ function displayTasks() {
         taskDetails.appendChild(taskDate);
 
         taskDetails.appendChild(taskPriority);
+
+
+        // Due date display
+
+        if (task.dueDate) {
+
+            const dueDateElement = document.createElement("span");
+
+            dueDateElement.className = "task-due-date";
+
+            dueDateElement.textContent = "Due: " + new Date(
+                task.dueDate + "T00:00:00"
+            ).toLocaleDateString();
+
+            taskDetails.appendChild(dueDateElement);
+
+        }
 
 
         taskLeft.appendChild(checkbox);
@@ -493,6 +524,8 @@ function openEditDialog(id) {
 
     editPriorityInput.value = task.priority || "Medium";
 
+    editDueDateInput.value = task.dueDate || "";
+
     editDialog.showModal();
 
     editInput.focus();
@@ -539,7 +572,9 @@ editForm.addEventListener("submit", function(event) {
 
                 title: updatedTitle,
 
-                priority: editPriorityInput.value
+                priority: editPriorityInput.value,
+
+                dueDate: editDueDateInput.value
 
             };
 
