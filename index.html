@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | To-Do List App</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header class="header">
+
+        <div class="container nav-container">
+
+            <a href="#" class="logo">
+                <i class="fas fa-check-circle"></i>
+                TaskFlow<span>.</span>
+            </a>
+
+            <button id="themeToggle" class="theme-btn"
+                aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Application -->
+
+    <main class="container main-container">
+
+        <!-- Welcome Section -->
+
+        <section class="welcome-section">
+
+            <div>
+                <p class="subtitle">YOUR PERSONAL PRODUCTIVITY SPACE</p>
+
+                <h1>Manage Your Tasks</h1>
+
+                <p class="welcome-text">
+                    Stay organized, complete your goals and make
+                    every day productive.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- Statistics -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    <i class="fas fa-list-check"></i>
+                </div>
+
+                <div>
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+                    <i class="fas fa-clock"></i>
+                </div>
+
+                <div>
+                    <p>Pending Tasks</p>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    <i class="fas fa-check-double"></i>
+                </div>
+
+                <div>
+                    <p>Completed Tasks</p>
+                    <h2 id="completedTasks">0</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Add Task Section -->
+
+        <section class="task-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Add New Task</h2>
+                    <p>What do you need to accomplish today?</p>
+                </div>
+
+            </div>
+
+
+            <form id="taskForm" class="task-form">
+
+                <textarea
+                    id="taskInput"
+                    placeholder="Enter your task..."
+                    maxlength="500"
+                    required
+                ></textarea>
+
+                <button type="submit" class="add-btn">
+                    <i class="fas fa-plus"></i>
+                    Add Task
+                </button>
+
+            </form>
+
+            <p id="inputMessage" class="message" aria-live="polite"></p>
+
+        </section>
+
+
+        <!-- Task List Section -->
+
+        <section class="task-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>My Tasks</h2>
+                    <p>Track and manage your daily activities.</p>
+                </div>
+
+                <span class="task-count" id="taskCount">
+                    0 Tasks
+                </span>
+
+            </div>
+
+
+            <!-- Search -->
+
+            <div class="search-box">
+
+                <i class="fas fa-search"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search your tasks..."
+                >
+
+            </div>
+
+
+            <!-- Filters -->
+
+            <div class="filter-container">
+
+                <button class="filter-btn active"
+                    data-filter="all">
+                    All Tasks
+                </button>
+
+                <button class="filter-btn"
+                    data-filter="active">
+                    Active
+                </button>
+
+                <button class="filter-btn"
+                    data-filter="completed">
+                    Completed
+                </button>
+
+            </div>
+
+
+            <!-- Task List -->
+
+            <div id="taskList" class="task-list">
+
+                <!-- Tasks will be displayed here using JavaScript -->
+
+            </div>
+
+
+            <!-- Empty State -->
+
+            <div id="emptyState" class="empty-state">
+
+                <i class="fas fa-clipboard-list"></i>
+
+                <h3>No tasks found</h3>
+
+                <p>Add a task to get started!</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Clear Completed -->
+
+        <div class="clear-container">
+
+            <button id="clearCompleted" class="clear-btn">
+                <i class="fas fa-trash"></i>
+                Clear Completed Tasks
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <p>
+            &copy; <span id="year"></span> TaskFlow.
+            Built with HTML, CSS and JavaScript.
+        </p>
+
+    </footer>
+
+
+    <!-- Edit Task Dialog -->
+
+    <dialog id="editDialog" class="edit-dialog">
+
+        <form id="editForm">
+
+            <h2>Edit Task</h2>
+
+            <input
+                type="text"
+                id="editInput"
+                maxlength="100"
+                required
+            >
+
+            <div class="dialog-actions">
+
+                <button type="button" id="cancelEdit"
+                    class="cancel-btn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="save-btn">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
