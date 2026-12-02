@@ -14,18 +14,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
+        rel="stylesheet">
 
     <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
     <!-- Header -->
-
     <header class="header">
-
         <div class="container nav-container">
 
             <a href="#" class="logo">
@@ -39,16 +37,12 @@
             </button>
 
         </div>
-
     </header>
 
-
     <!-- Main Application -->
-
     <main class="container main-container">
 
         <!-- Welcome Section -->
-
         <section class="welcome-section">
 
             <div>
@@ -64,13 +58,10 @@
 
         </section>
 
-
         <!-- Statistics -->
-
         <section class="stats-grid">
 
             <div class="stat-card">
-
                 <div class="stat-icon purple">
                     <i class="fas fa-list-check"></i>
                 </div>
@@ -79,12 +70,9 @@
                     <p>Total Tasks</p>
                     <h2 id="totalTasks">0</h2>
                 </div>
-
             </div>
 
-
             <div class="stat-card">
-
                 <div class="stat-icon orange">
                     <i class="fas fa-clock"></i>
                 </div>
@@ -93,12 +81,9 @@
                     <p>Pending Tasks</p>
                     <h2 id="pendingTasks">0</h2>
                 </div>
-
             </div>
 
-
             <div class="stat-card">
-
                 <div class="stat-icon green">
                     <i class="fas fa-check-double"></i>
                 </div>
@@ -107,39 +92,56 @@
                     <p>Completed Tasks</p>
                     <h2 id="completedTasks">0</h2>
                 </div>
-
             </div>
 
         </section>
 
-
         <!-- Add Task Section -->
-
         <section class="task-section">
 
             <div class="section-header">
-
                 <div>
                     <h2>Add New Task</h2>
                     <p>What do you need to accomplish today?</p>
                 </div>
-
             </div>
-
 
             <form id="taskForm" class="task-form">
 
-                <textarea
-                    id="taskInput"
-                    placeholder="Enter your task..."
-                    maxlength="500"
-                    required
-                ></textarea>
+                <div class="task-input-wrapper">
 
-                <button type="submit" class="add-btn">
-                    <i class="fas fa-plus"></i>
-                    Add Task
-                </button>
+                    <textarea
+                        id="taskInput"
+                        placeholder="Write your task here..."
+                        maxlength="500"
+                        required
+                    ></textarea>
+
+                    <div class="input-footer">
+                        <span>Shift + Enter for a new line</span>
+                        <span id="characterCount">0 / 500</span>
+                    </div>
+
+                </div>
+
+                <div class="task-form-bottom">
+
+                    <div class="priority-wrapper">
+                        <label for="priorityInput">Priority</label>
+
+                        <select id="priorityInput" class="priority-select">
+                            <option value="Low">Low Priority</option>
+                            <option value="Medium" selected>Medium Priority</option>
+                            <option value="High">High Priority</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="add-btn">
+                        <i class="fas fa-plus"></i>
+                        Add Task
+                    </button>
+
+                </div>
 
             </form>
 
@@ -147,13 +149,10 @@
 
         </section>
 
-
         <!-- Task List Section -->
-
         <section class="task-section">
 
             <div class="section-header">
-
                 <div>
                     <h2>My Tasks</h2>
                     <p>Track and manage your daily activities.</p>
@@ -162,12 +161,9 @@
                 <span class="task-count" id="taskCount">
                     0 Tasks
                 </span>
-
             </div>
 
-
             <!-- Search -->
-
             <div class="search-box">
 
                 <i class="fas fa-search"></i>
@@ -180,40 +176,29 @@
 
             </div>
 
-
             <!-- Filters -->
-
             <div class="filter-container">
 
-                <button class="filter-btn active"
-                    data-filter="all">
+                <button class="filter-btn active" data-filter="all">
                     All Tasks
                 </button>
 
-                <button class="filter-btn"
-                    data-filter="active">
+                <button class="filter-btn" data-filter="active">
                     Active
                 </button>
 
-                <button class="filter-btn"
-                    data-filter="completed">
+                <button class="filter-btn" data-filter="completed">
                     Completed
                 </button>
 
             </div>
 
-
             <!-- Task List -->
-
             <div id="taskList" class="task-list">
-
-                <!-- Tasks will be displayed here using JavaScript -->
-
+                <!-- Tasks displayed using JavaScript -->
             </div>
 
-
             <!-- Empty State -->
-
             <div id="emptyState" class="empty-state">
 
                 <i class="fas fa-clipboard-list"></i>
@@ -226,9 +211,7 @@
 
         </section>
 
-
         <!-- Clear Completed -->
-
         <div class="clear-container">
 
             <button id="clearCompleted" class="clear-btn">
@@ -240,38 +223,43 @@
 
     </main>
 
-
     <!-- Footer -->
-
     <footer class="footer">
-
         <p>
             &copy; <span id="year"></span> TaskFlow.
             Built with HTML, CSS and JavaScript.
         </p>
-
     </footer>
 
-
     <!-- Edit Task Dialog -->
-
     <dialog id="editDialog" class="edit-dialog">
 
         <form id="editForm">
 
             <h2>Edit Task</h2>
 
-            <input
-                type="text"
+            <textarea
                 id="editInput"
-                maxlength="100"
+                rows="4"
+                maxlength="500"
+                placeholder="Update your task..."
                 required
-            >
+            ></textarea>
+
+            <label class="edit-priority-label"
+                for="editPriorityInput">
+                Priority
+            </label>
+
+            <select id="editPriorityInput" class="priority-select">
+                <option value="Low">Low Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="High">High Priority</option>
+            </select>
 
             <div class="dialog-actions">
 
-                <button type="button" id="cancelEdit"
-                    class="cancel-btn">
+                <button type="button" id="cancelEdit" class="cancel-btn">
                     Cancel
                 </button>
 
@@ -284,7 +272,6 @@
         </form>
 
     </dialog>
-
 
     <script src="script.js"></script>
 

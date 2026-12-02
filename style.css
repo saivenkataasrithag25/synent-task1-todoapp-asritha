@@ -39,7 +39,9 @@ body {
 }
 
 button,
-input {
+input,
+textarea,
+select {
     font: inherit;
 }
 
@@ -227,30 +229,94 @@ button {
 
 .task-form {
     display: flex;
-    gap: 12px;
+    flex-direction: column;
+    gap: 16px;
 }
 
-.task-form input,
-.task-form textarea {
-    flex: 1;
-    min-width: 0;
-    padding: 14px;
+.task-input-wrapper {
+    width: 100%;
     border: 1px solid var(--border);
     background: var(--background);
-    color: var(--text);
-    border-radius: 8px;
-    outline: none;
-    font: inherit;
-    resize: vertical;
+    border-radius: 12px;
+    padding: 15px;
+    transition: 0.3s;
 }
 
-.task-form input:focus,
-.task-form textarea:focus {
+.task-input-wrapper:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(120, 86, 232, 0.08);
+}
+
+.task-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 100px;
+    padding: 4px 0 12px;
+    border: none;
+    outline: none;
+    resize: vertical;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.task-form textarea::placeholder {
+    color: var(--muted);
+}
+
+.input-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.task-form-bottom {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.priority-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+    max-width: 250px;
+}
+
+.priority-wrapper label,
+.edit-priority-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.priority-select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+.priority-select:focus {
     border-color: var(--primary);
 }
 
 .add-btn {
-    padding: 13px 22px;
+    padding: 12px 24px;
     background: var(--primary);
     color: white;
     border: none;
@@ -262,6 +328,7 @@ button {
 
 .add-btn:hover {
     background: var(--primary-hover);
+    transform: translateY(-2px);
 }
 
 .message {
@@ -378,6 +445,7 @@ button {
     font-size: 14px;
     font-weight: 500;
     overflow-wrap: anywhere;
+    white-space: pre-wrap;
 }
 
 .task-date {
@@ -385,6 +453,30 @@ button {
     font-size: 10px;
     display: block;
     margin-top: 4px;
+}
+
+.task-priority {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.priority-high {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.priority-medium {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.priority-low {
+    background: #dcfce7;
+    color: #15803d;
 }
 
 .task-card.completed h3 {
@@ -490,14 +582,27 @@ button {
     margin-bottom: 18px;
 }
 
-.edit-dialog input {
+.edit-dialog textarea {
     width: 100%;
+    min-height: 110px;
     padding: 12px;
     border-radius: 7px;
     border: 1px solid var(--border);
     background: var(--background);
     color: var(--text);
     outline: none;
+    resize: vertical;
+    font: inherit;
+    line-height: 1.6;
+}
+
+.edit-dialog textarea:focus {
+    border-color: var(--primary);
+}
+
+.edit-priority-label {
+    display: block;
+    margin: 14px 0 7px;
 }
 
 .dialog-actions {
@@ -569,8 +674,13 @@ button {
 
 @media (max-width: 480px) {
 
-    .task-form {
+    .task-form-bottom {
         flex-direction: column;
+        align-items: stretch;
+    }
+
+    .priority-wrapper {
+        max-width: 100%;
     }
 
     .add-btn {

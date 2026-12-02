@@ -7,6 +7,10 @@ const taskForm = document.getElementById("taskForm");
 
 const taskInput = document.getElementById("taskInput");
 
+const priorityInput = document.getElementById("priorityInput");
+
+const characterCount = document.getElementById("characterCount");
+
 const taskList = document.getElementById("taskList");
 
 const totalTasks = document.getElementById("totalTasks");
@@ -35,7 +39,27 @@ const editForm = document.getElementById("editForm");
 
 const editInput = document.getElementById("editInput");
 
+const editPriorityInput = document.getElementById("editPriorityInput");
+
 const cancelEdit = document.getElementById("cancelEdit");
+
+
+// ======================================
+// 2. CHARACTER COUNTER
+// ======================================
+
+taskInput.addEventListener("input", function() {
+
+    characterCount.textContent =
+        taskInput.value.length + " / 500";
+
+});
+
+
+// ======================================
+// 3. MULTILINE TASK INPUT
+// ======================================
+
 taskInput.addEventListener("keydown", function(event) {
 
     if (event.key === "Enter" && !event.shiftKey) {
@@ -48,28 +72,46 @@ taskInput.addEventListener("keydown", function(event) {
 
 });
 
+
 // ======================================
-// 2. INITIALIZE TASKS
+// 4. INITIALIZE TASKS
 // ======================================
 
 let tasks = [];
 
 try {
+
     const savedTasks = JSON.parse(
         localStorage.getItem("todoTasks")
     );
 
     if (Array.isArray(savedTasks)) {
-        tasks = savedTasks.filter(task =>
-            task &&
-            typeof task.id === "number" &&
-            typeof task.title === "string" &&
-            typeof task.completed === "boolean"
-        );
+
+        tasks = savedTasks
+
+            .filter(task =>
+                task &&
+                typeof task.id === "number" &&
+                typeof task.title === "string" &&
+                typeof task.completed === "boolean"
+            )
+
+            .map(task => ({
+
+                ...task,
+
+                priority: ["High", "Medium", "Low"].includes(task.priority)
+                    ? task.priority
+                    : "Medium"
+
+            }));
+
     }
 
 } catch (error) {
+
     console.error("Unable to load saved tasks:", error);
+
 }
 
 
@@ -77,13 +119,14 @@ try {
 
 let currentFilter = "all";
 
+
 // Task currently being edited
 
 let editingTaskId = null;
 
 
 // ======================================
-// 3. SAVE TASKS TO LOCAL STORAGE
+// 5. SAVE TASKS TO LOCAL STORAGE
 // ======================================
 
 function saveTasks() {
@@ -97,7 +140,7 @@ function saveTasks() {
 
 
 // ======================================
-// 4. ADD NEW TASK
+// 6. ADD NEW TASK
 // ======================================
 
 taskForm.addEventListener("submit", function(event) {
@@ -122,7 +165,9 @@ taskForm.addEventListener("submit", function(event) {
 
         completed: false,
 
-        date: new Date().toLocaleDateString()
+        date: new Date().toLocaleDateString(),
+
+        priority: priorityInput.value
 
     };
 
@@ -131,6 +176,10 @@ taskForm.addEventListener("submit", function(event) {
     saveTasks();
 
     taskInput.value = "";
+
+    priorityInput.value = "Medium";
+
+    characterCount.textContent = "0 / 500";
 
     inputMessage.textContent = "";
 
@@ -146,7 +195,7 @@ taskForm.addEventListener("submit", function(event) {
 
 
 // ======================================
-// 5. DISPLAY TASKS
+// 7. DISPLAY TASKS
 // ======================================
 
 function displayTasks() {
@@ -179,6 +228,7 @@ function displayTasks() {
             ? "task-card completed"
             : "task-card";
 
+
         const taskLeft = document.createElement("div");
 
         taskLeft.className = "task-left";
@@ -206,9 +256,11 @@ function displayTasks() {
 
         taskDetails.className = "task-details";
 
+
         const taskTitle = document.createElement("h3");
 
         taskTitle.textContent = task.title;
+
 
         const taskDate = document.createElement("span");
 
@@ -217,9 +269,21 @@ function displayTasks() {
         taskDate.textContent = "Created: " + task.date;
 
 
+        const taskPriority = document.createElement("span");
+
+        const priority = task.priority || "Medium";
+
+        taskPriority.className =
+            "task-priority priority-" + priority.toLowerCase();
+
+        taskPriority.textContent = priority + " Priority";
+
+
         taskDetails.appendChild(taskTitle);
 
         taskDetails.appendChild(taskDate);
+
+        taskDetails.appendChild(taskPriority);
 
 
         taskLeft.appendChild(checkbox);
@@ -304,6 +368,7 @@ function displayTasks() {
 
         const emptyDescription = emptyState.querySelector("p");
 
+
         if (tasks.length === 0) {
 
             emptyTitle.textContent = "No tasks found";
@@ -337,7 +402,7 @@ function displayTasks() {
 
 
 // ======================================
-// 6. UPDATE STATISTICS
+// 8. UPDATE STATISTICS
 // ======================================
 
 function updateStatistics() {
@@ -356,13 +421,14 @@ function updateStatistics() {
 
     pendingTasks.textContent = pending;
 
-    taskCount.textContent = total + (total === 1 ? " Task" : " Tasks");
+    taskCount.textContent =
+        total + (total === 1 ? " Task" : " Tasks");
 
 }
 
 
 // ======================================
-// 7. COMPLETE OR UNCOMPLETE TASK
+// 9. COMPLETE OR UNCOMPLETE TASK
 // ======================================
 
 function toggleTask(id) {
@@ -393,7 +459,7 @@ function toggleTask(id) {
 
 
 // ======================================
-// 8. DELETE TASK
+// 10. DELETE TASK
 // ======================================
 
 function deleteTask(id) {
@@ -412,7 +478,7 @@ function deleteTask(id) {
 
 
 // ======================================
-// 9. EDIT TASK
+// 11. EDIT TASK
 // ======================================
 
 function openEditDialog(id) {
@@ -425,11 +491,28 @@ function openEditDialog(id) {
 
     editInput.value = task.title;
 
+    editPriorityInput.value = task.priority || "Medium";
+
     editDialog.showModal();
 
     editInput.focus();
 
 }
+
+
+// Enter saves the edit; Shift + Enter adds a new line
+
+editInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter" && !event.shiftKey) {
+
+        event.preventDefault();
+
+        editForm.requestSubmit();
+
+    }
+
+});
 
 
 editForm.addEventListener("submit", function(event) {
@@ -454,7 +537,9 @@ editForm.addEventListener("submit", function(event) {
 
                 ...task,
 
-                title: updatedTitle
+                title: updatedTitle,
+
+                priority: editPriorityInput.value
 
             };
 
@@ -483,6 +568,7 @@ cancelEdit.addEventListener("click", function() {
 
 });
 
+
 editDialog.addEventListener("close", function() {
 
     editingTaskId = null;
@@ -491,7 +577,7 @@ editDialog.addEventListener("close", function() {
 
 
 // ======================================
-// 10. FILTER TASKS
+// 12. FILTER TASKS
 // ======================================
 
 filterButtons.forEach(function(button) {
@@ -524,7 +610,7 @@ function updateFilterButtons() {
 
 
 // ======================================
-// 11. SEARCH TASKS
+// 13. SEARCH TASKS
 // ======================================
 
 searchInput.addEventListener("input", function() {
@@ -535,7 +621,7 @@ searchInput.addEventListener("input", function() {
 
 
 // ======================================
-// 12. CLEAR COMPLETED TASKS
+// 14. CLEAR COMPLETED TASKS
 // ======================================
 
 clearCompleted.addEventListener("click", function() {
@@ -564,7 +650,7 @@ clearCompleted.addEventListener("click", function() {
 
 
 // ======================================
-// 13. DARK / LIGHT THEME
+// 15. DARK / LIGHT THEME
 // ======================================
 
 function updateThemeIcon() {
@@ -605,7 +691,7 @@ themeToggle.addEventListener("click", function() {
 
 
 // ======================================
-// 14. FOOTER YEAR
+// 16. FOOTER YEAR
 // ======================================
 
 document.getElementById("year").textContent =
@@ -613,7 +699,7 @@ document.getElementById("year").textContent =
 
 
 // ======================================
-// 15. INITIAL DISPLAY
+// 17. INITIAL DISPLAY
 // ======================================
 
 displayTasks();
