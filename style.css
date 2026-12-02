@@ -1,8 +1,4 @@
 
-/* =========================
-   1. GLOBAL STYLES
-========================= */
-
 :root {
     --primary: #7856e8;
     --primary-hover: #6241cf;
@@ -38,10 +34,7 @@ body {
     transition: 0.3s;
 }
 
-button,
-input,
-textarea,
-select {
+button, input, textarea, select {
     font: inherit;
 }
 
@@ -55,10 +48,7 @@ button {
     margin: auto;
 }
 
-
-/* =========================
-   2. HEADER
-========================= */
+/* HEADER */
 
 .header {
     background: var(--surface);
@@ -79,8 +69,7 @@ button {
     text-decoration: none;
 }
 
-.logo i,
-.logo span {
+.logo i, .logo span {
     color: var(--primary);
 }
 
@@ -94,10 +83,7 @@ button {
     font-size: 17px;
 }
 
-
-/* =========================
-   3. WELCOME SECTION
-========================= */
+/* WELCOME */
 
 .main-container {
     padding-top: 45px;
@@ -126,10 +112,7 @@ button {
     font-size: 14px;
 }
 
-
-/* =========================
-   4. STATISTICS CARDS
-========================= */
+/* STATISTICS */
 
 .stats-grid {
     display: grid;
@@ -183,10 +166,7 @@ button {
     margin-top: 3px;
 }
 
-
-/* =========================
-   5. TASK SECTIONS
-========================= */
+/* TASK SECTIONS */
 
 .task-section {
     background: var(--surface);
@@ -222,10 +202,7 @@ button {
     white-space: nowrap;
 }
 
-
-/* =========================
-   6. ADD TASK FORM
-========================= */
+/* ADD TASK FORM */
 
 .task-form {
     display: flex;
@@ -290,8 +267,7 @@ button {
     flex: 1;
 }
 
-.priority-wrapper,
-.due-date-wrapper {
+.priority-wrapper, .due-date-wrapper {
     display: flex;
     flex-direction: column;
     gap: 7px;
@@ -299,16 +275,14 @@ button {
     max-width: 250px;
 }
 
-.priority-wrapper label,
-.due-date-wrapper label,
+.priority-wrapper label, .due-date-wrapper label,
 .edit-priority-label {
     font-size: 12px;
     font-weight: 600;
     color: var(--muted);
 }
 
-.priority-select,
-.due-date-input {
+.priority-select, .due-date-input {
     width: 100%;
     padding: 11px 13px;
     border: 1px solid var(--border);
@@ -324,8 +298,7 @@ button {
     cursor: pointer;
 }
 
-.priority-select:focus,
-.due-date-input:focus {
+.priority-select:focus, .due-date-input:focus {
     border-color: var(--primary);
 }
 
@@ -353,10 +326,7 @@ button {
     min-height: 18px;
 }
 
-
-/* =========================
-   7. SEARCH BOX
-========================= */
+/* SEARCH */
 
 .search-box {
     display: flex;
@@ -381,10 +351,7 @@ button {
     width: 100%;
 }
 
-
-/* =========================
-   8. FILTER BUTTONS
-========================= */
+/* FILTERS */
 
 .filter-container {
     display: flex;
@@ -403,17 +370,51 @@ button {
     transition: 0.3s;
 }
 
-.filter-btn:hover,
-.filter-btn.active {
+.filter-btn:hover, .filter-btn.active {
     background: var(--primary);
     color: white;
     border-color: var(--primary);
 }
 
+/* SORTING */
 
-/* =========================
-   9. TASK CARDS
-========================= */
+.sort-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.sort-container label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sort-container label i {
+    color: var(--primary);
+    margin-right: 4px;
+}
+
+.sort-select {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--text);
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+    max-width: 100%;
+}
+
+.sort-select:focus {
+    border-color: var(--primary);
+}
+
+/* TASK CARDS */
 
 .task-list {
     display: flex;
@@ -529,10 +530,7 @@ button {
     color: var(--danger);
 }
 
-
-/* =========================
-   10. EMPTY STATE
-========================= */
+/* EMPTY STATE */
 
 .empty-state {
     text-align: center;
@@ -556,10 +554,7 @@ button {
     font-size: 12px;
 }
 
-
-/* =========================
-   11. CLEAR COMPLETED
-========================= */
+/* CLEAR COMPLETED */
 
 .clear-container {
     display: flex;
@@ -581,10 +576,7 @@ button {
     color: white;
 }
 
-
-/* =========================
-   12. EDIT DIALOG
-========================= */
+/* EDIT DIALOG */
 
 .edit-dialog {
     margin: auto;
@@ -652,10 +644,7 @@ button {
     color: white;
 }
 
-
-/* =========================
-   13. FOOTER
-========================= */
+/* FOOTER */
 
 .footer {
     text-align: center;
@@ -665,13 +654,9 @@ button {
     font-size: 12px;
 }
 
-
-/* =========================
-   14. RESPONSIVE DESIGN
-========================= */
+/* RESPONSIVE */
 
 @media (max-width: 700px) {
-
     .stats-grid {
         grid-template-columns: 1fr;
         gap: 12px;
@@ -692,11 +677,9 @@ button {
     .task-section {
         padding: 18px;
     }
-
 }
 
 @media (max-width: 480px) {
-
     .task-form-bottom {
         flex-direction: column;
         align-items: stretch;
@@ -708,8 +691,7 @@ button {
         width: 100%;
     }
 
-    .priority-wrapper,
-    .due-date-wrapper {
+    .priority-wrapper, .due-date-wrapper {
         max-width: 100%;
         width: 100%;
     }
@@ -738,4 +720,12 @@ button {
         padding: 7px 10px;
     }
 
+    .sort-container {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .sort-select {
+        width: 100%;
+    }
 }
