@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,8 +20,11 @@
 
 <body>
 
+    <!-- Header -->
+
     <header class="header">
         <div class="container nav-container">
+
             <a href="#" class="logo">
                 <i class="fas fa-check-circle"></i>
                 TaskFlow<span>.</span>
@@ -30,10 +33,16 @@
             <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">
                 <i class="fas fa-moon"></i>
             </button>
+
         </div>
     </header>
 
+
+    <!-- Main Content -->
+
     <main class="container main-container">
+
+        <!-- Welcome -->
 
         <section class="welcome-section">
             <div>
@@ -44,6 +53,9 @@
                 </p>
             </div>
         </section>
+
+
+        <!-- Statistics -->
 
         <section class="stats-grid">
 
@@ -79,6 +91,9 @@
 
         </section>
 
+
+        <!-- Add Task -->
+
         <section class="task-section">
 
             <div class="section-header">
@@ -88,9 +103,11 @@
                 </div>
             </div>
 
+
             <form id="taskForm" class="task-form">
 
                 <div class="task-input-wrapper">
+
                     <textarea
                         id="taskInput"
                         placeholder="Write your task here..."
@@ -102,31 +119,65 @@
                         <span>Shift + Enter for a new line</span>
                         <span id="characterCount">0 / 500</span>
                     </div>
+
                 </div>
+
 
                 <div class="task-form-bottom">
 
                     <div class="form-options">
 
+                        <!-- Priority -->
+
                         <div class="priority-wrapper">
+
                             <label for="priorityInput">Priority</label>
+
                             <select id="priorityInput" class="priority-select">
                                 <option value="Low">Low Priority</option>
                                 <option value="Medium" selected>Medium Priority</option>
                                 <option value="High">High Priority</option>
                             </select>
+
                         </div>
 
+
+                        <!-- Due Date -->
+
                         <div class="due-date-wrapper">
+
                             <label for="dueDateInput">Due Date</label>
+
                             <input
                                 type="date"
                                 id="dueDateInput"
                                 class="due-date-input"
                             >
+
+                        </div>
+
+
+                        <!-- Category -->
+
+                        <div class="category-wrapper">
+
+                            <label for="categoryInput">Category</label>
+
+                            <select id="categoryInput" class="category-select">
+
+                                <option value="Study">Study</option>
+                                <option value="Work">Work</option>
+                                <option value="Personal">Personal</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Health">Health</option>
+                                <option value="Other" selected>Other</option>
+
+                            </select>
+
                         </div>
 
                     </div>
+
 
                     <button type="submit" class="add-btn">
                         <i class="fas fa-plus"></i>
@@ -141,19 +192,28 @@
 
         </section>
 
+
+        <!-- My Tasks -->
+
         <section class="task-section">
 
             <div class="section-header">
+
                 <div>
                     <h2>My Tasks</h2>
                     <p>Track and manage your daily activities.</p>
                 </div>
 
                 <span class="task-count" id="taskCount">0 Tasks</span>
+
             </div>
+
+
+            <!-- Search -->
 
             <div class="search-box">
                 <i class="fas fa-search"></i>
+
                 <input
                     type="text"
                     id="searchInput"
@@ -161,7 +221,11 @@
                 >
             </div>
 
+
+            <!-- Status Filters -->
+
             <div class="filter-container">
+
                 <button class="filter-btn active" data-filter="all">
                     All Tasks
                 </button>
@@ -173,55 +237,109 @@
                 <button class="filter-btn" data-filter="completed">
                     Completed
                 </button>
+
             </div>
 
-            <!-- Sorting Options -->
+
+            <!-- Sorting -->
 
             <div class="sort-container">
+
                 <label for="sortSelect">
                     <i class="fas fa-sort"></i>
                     Sort Tasks:
                 </label>
 
                 <select id="sortSelect" class="sort-select">
+
                     <option value="newest">Newest First</option>
                     <option value="oldest">Oldest First</option>
                     <option value="priority-high">Priority: High to Low</option>
                     <option value="priority-low">Priority: Low to High</option>
                     <option value="az">Alphabetical: A to Z</option>
                     <option value="za">Alphabetical: Z to A</option>
+
                 </select>
+
             </div>
+
+
+            <!-- Category Filter -->
+
+            <div class="category-filter-container">
+
+                <label for="categoryFilter">
+                    <i class="fas fa-folder"></i>
+                    Filter by Category:
+                </label>
+
+                <select id="categoryFilter" class="category-select">
+
+                    <option value="all">All Categories</option>
+                    <option value="Study">Study</option>
+                    <option value="Work">Work</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Task List -->
 
             <div id="taskList" class="task-list"></div>
 
+
+            <!-- Empty State -->
+
             <div id="emptyState" class="empty-state">
+
                 <i class="fas fa-clipboard-list"></i>
+
                 <h3>No tasks found</h3>
+
                 <p>Add a task to get started!</p>
+
             </div>
 
         </section>
 
+
+        <!-- Clear Completed -->
+
         <div class="clear-container">
+
             <button id="clearCompleted" class="clear-btn">
                 <i class="fas fa-trash"></i>
                 Clear Completed Tasks
             </button>
+
         </div>
 
     </main>
 
+
+    <!-- Footer -->
+
     <footer class="footer">
+
         <p>
             &copy; <span id="year"></span> TaskFlow.
             Built with HTML, CSS and JavaScript.
         </p>
+
     </footer>
+
+
+    <!-- Edit Task Dialog -->
 
     <dialog id="editDialog" class="edit-dialog">
 
         <form id="editForm">
+
             <h2>Edit Task</h2>
 
             <textarea
@@ -232,15 +350,19 @@
                 required
             ></textarea>
 
+
             <label class="edit-priority-label" for="editPriorityInput">
                 Priority
             </label>
 
             <select id="editPriorityInput" class="priority-select">
+
                 <option value="Low">Low Priority</option>
                 <option value="Medium">Medium Priority</option>
                 <option value="High">High Priority</option>
+
             </select>
+
 
             <label class="edit-priority-label" for="editDueDateInput">
                 Due Date
@@ -252,7 +374,25 @@
                 class="due-date-input"
             >
 
+
+            <label class="edit-priority-label" for="editCategoryInput">
+                Category
+            </label>
+
+            <select id="editCategoryInput" class="category-select">
+
+                <option value="Study">Study</option>
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Health">Health</option>
+                <option value="Other">Other</option>
+
+            </select>
+
+
             <div class="dialog-actions">
+
                 <button type="button" id="cancelEdit" class="cancel-btn">
                     Cancel
                 </button>
@@ -260,10 +400,13 @@
                 <button type="submit" class="save-btn">
                     Save Changes
                 </button>
+
             </div>
+
         </form>
 
     </dialog>
+
 
     <script src="script.js"></script>
 

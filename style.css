@@ -1,3 +1,6 @@
+/* =========================
+   1. GLOBAL STYLES
+========================= */
 
 :root {
     --primary: #7856e8;
@@ -48,7 +51,10 @@ button {
     margin: auto;
 }
 
-/* HEADER */
+
+/* =========================
+   2. HEADER
+========================= */
 
 .header {
     background: var(--surface);
@@ -83,7 +89,10 @@ button {
     font-size: 17px;
 }
 
-/* WELCOME */
+
+/* =========================
+   3. WELCOME SECTION
+========================= */
 
 .main-container {
     padding-top: 45px;
@@ -112,7 +121,10 @@ button {
     font-size: 14px;
 }
 
-/* STATISTICS */
+
+/* =========================
+   4. STATISTICS
+========================= */
 
 .stats-grid {
     display: grid;
@@ -166,7 +178,10 @@ button {
     margin-top: 3px;
 }
 
-/* TASK SECTIONS */
+
+/* =========================
+   5. TASK SECTIONS
+========================= */
 
 .task-section {
     background: var(--surface);
@@ -202,7 +217,10 @@ button {
     white-space: nowrap;
 }
 
-/* ADD TASK FORM */
+
+/* =========================
+   6. ADD TASK FORM
+========================= */
 
 .task-form {
     display: flex;
@@ -267,7 +285,9 @@ button {
     flex: 1;
 }
 
-.priority-wrapper, .due-date-wrapper {
+.priority-wrapper,
+.due-date-wrapper,
+.category-wrapper {
     display: flex;
     flex-direction: column;
     gap: 7px;
@@ -275,14 +295,18 @@ button {
     max-width: 250px;
 }
 
-.priority-wrapper label, .due-date-wrapper label,
+.priority-wrapper label,
+.due-date-wrapper label,
+.category-wrapper label,
 .edit-priority-label {
     font-size: 12px;
     font-weight: 600;
     color: var(--muted);
 }
 
-.priority-select, .due-date-input {
+.priority-select,
+.due-date-input,
+.category-select {
     width: 100%;
     padding: 11px 13px;
     border: 1px solid var(--border);
@@ -294,11 +318,14 @@ button {
     outline: none;
 }
 
-.priority-select {
+.priority-select,
+.category-select {
     cursor: pointer;
 }
 
-.priority-select:focus, .due-date-input:focus {
+.priority-select:focus,
+.due-date-input:focus,
+.category-select:focus {
     border-color: var(--primary);
 }
 
@@ -326,7 +353,10 @@ button {
     min-height: 18px;
 }
 
-/* SEARCH */
+
+/* =========================
+   7. SEARCH
+========================= */
 
 .search-box {
     display: flex;
@@ -351,7 +381,10 @@ button {
     width: 100%;
 }
 
-/* FILTERS */
+
+/* =========================
+   8. STATUS FILTERS
+========================= */
 
 .filter-container {
     display: flex;
@@ -370,13 +403,17 @@ button {
     transition: 0.3s;
 }
 
-.filter-btn:hover, .filter-btn.active {
+.filter-btn:hover,
+.filter-btn.active {
     background: var(--primary);
     color: white;
     border-color: var(--primary);
 }
 
-/* SORTING */
+
+/* =========================
+   9. SORTING
+========================= */
 
 .sort-container {
     display: flex;
@@ -414,7 +451,39 @@ button {
     border-color: var(--primary);
 }
 
-/* TASK CARDS */
+
+/* =========================
+   10. CATEGORY FILTER
+========================= */
+
+.category-filter-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.category-filter-container label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.category-filter-container label i {
+    color: var(--primary);
+    margin-right: 4px;
+}
+
+.category-filter-container .category-select {
+    width: auto;
+    min-width: 170px;
+}
+
+
+/* =========================
+   11. TASK CARDS
+========================= */
 
 .task-list {
     display: flex;
@@ -471,6 +540,9 @@ button {
     margin-top: 4px;
 }
 
+
+/* Priority Labels */
+
 .task-priority {
     display: inline-block;
     margin-top: 7px;
@@ -495,6 +567,9 @@ button {
     color: #15803d;
 }
 
+
+/* Due Date */
+
 .task-due-date {
     display: block;
     margin-top: 5px;
@@ -503,10 +578,56 @@ button {
     font-weight: 500;
 }
 
+
+/* Category Labels */
+
+.task-category {
+    display: inline-block;
+    margin-top: 7px;
+    margin-left: 6px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.category-study {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+.category-work {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.category-personal {
+    background: #fce7f3;
+    color: #be185d;
+}
+
+.category-shopping {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.category-health {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.category-other {
+    background: #e5e7eb;
+    color: #374151;
+}
+
 .task-card.completed h3 {
     text-decoration: line-through;
     color: var(--muted);
 }
+
+
+/* Task Actions */
 
 .task-actions {
     display: flex;
@@ -530,7 +651,10 @@ button {
     color: var(--danger);
 }
 
-/* EMPTY STATE */
+
+/* =========================
+   12. EMPTY STATE
+========================= */
 
 .empty-state {
     text-align: center;
@@ -554,7 +678,10 @@ button {
     font-size: 12px;
 }
 
-/* CLEAR COMPLETED */
+
+/* =========================
+   13. CLEAR COMPLETED
+========================= */
 
 .clear-container {
     display: flex;
@@ -576,11 +703,16 @@ button {
     color: white;
 }
 
-/* EDIT DIALOG */
+
+/* =========================
+   14. EDIT DIALOG
+========================= */
 
 .edit-dialog {
     margin: auto;
     width: min(90%, 420px);
+    max-height: 90vh;
+    overflow-y: auto;
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 25px;
@@ -644,7 +776,10 @@ button {
     color: white;
 }
 
-/* FOOTER */
+
+/* =========================
+   15. FOOTER
+========================= */
 
 .footer {
     text-align: center;
@@ -654,9 +789,13 @@ button {
     font-size: 12px;
 }
 
-/* RESPONSIVE */
+
+/* =========================
+   16. RESPONSIVE DESIGN
+========================= */
 
 @media (max-width: 700px) {
+
     .stats-grid {
         grid-template-columns: 1fr;
         gap: 12px;
@@ -677,9 +816,11 @@ button {
     .task-section {
         padding: 18px;
     }
+
 }
 
 @media (max-width: 480px) {
+
     .task-form-bottom {
         flex-direction: column;
         align-items: stretch;
@@ -691,7 +832,9 @@ button {
         width: 100%;
     }
 
-    .priority-wrapper, .due-date-wrapper {
+    .priority-wrapper,
+    .due-date-wrapper,
+    .category-wrapper {
         max-width: 100%;
         width: 100%;
     }
@@ -728,4 +871,14 @@ button {
     .sort-select {
         width: 100%;
     }
+
+    .category-filter-container {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .category-filter-container .category-select {
+        width: 100%;
+    }
+
 }
